@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="ThinkForge — the AI planning workspace for students, professionals and everyone." />
+  <title>ThinkForge · AI Planning Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=3" />
+</head>
+<body data-theme="light">
+  <!-- Animated aurora backdrop -->
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ============ APP SHELL ============ -->
+  <div id="app" class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span class="brand-dot d1"></span>
+          <span class="brand-dot d2"></span>
+          <span class="brand-dot d3"></span>
+        </div>
+        <div class="brand-text">
+          <h1>ThinkForge</h1>
+          <p>Plan smarter. Achieve more.</p>
+        </div>
+      </div>
+
+      <button class="new-btn" data-action="quick-new">
+        <span class="plus">+</span> New page
+      </button>
+
+      <nav class="nav" aria-label="Primary">
+        <p class="nav-label">Workspace</p>
+        <a class="nav-item active" data-view="dashboard"><span class="ico">🏠</span> Dashboard</a>
+        <a class="nav-item" data-view="notes"><span class="ico">📝</span> My Notes</a>
+        <a class="nav-item" data-view="qa"><span class="ico">🔍</span> Ask My Notes</a>
+        <a class="nav-item" data-view="reminders"><span class="ico">⏰</span> Reminders <span class="nav-badge" id="rem-badge" hidden></span></a>
+
+        <p class="nav-label">AI Tools</p>
+        <a class="nav-item" data-view="writer"><span class="ico">✍️</span> AI Writer</a>
+        <a class="nav-item" data-view="summarizer"><span class="ico">📚</span> Summarizer</a>
+        <a class="nav-item" data-view="study"><span class="ico">📅</span> Study Planner</a>
+        <a class="nav-item" data-view="tasks"><span class="ico">✅</span> Task Organizer</a>
+        <a class="nav-item" data-view="career"><span class="ico">🚀</span> Career Planner</a>
+        <a class="nav-item" data-view="systems"><span class="ico">🗂️</span> System Builder</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <button class="theme-toggle" data-action="toggle-theme">🌙 <span>Dark mode</span></button>
+        <div class="storage-note">Saved on this device</div>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <header class="topbar">
+        <button class="hamburger" data-action="toggle-sidebar" aria-label="Menu">☰</button>
+        <div class="crumbs" id="crumbs">Dashboard</div>
+        <div class="topbar-actions">
+          <button class="bell ai-btn" id="ai-btn" data-action="open-ai" aria-label="Connect AI" title="Connect Claude or ChatGPT">⚡</button>
+          <button class="bell" data-action="open-reminders" aria-label="Reminders">🔔<span class="bell-badge" id="bell-badge" hidden></span></button>
+          <span class="greeting" id="greeting">Welcome 👋</span>
+        </div>
+      </header>
+
+      <div class="view-host" id="view-host"><!-- views render here --></div>
+    </main>
+  </div>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="engine.js?v=3"></script>
+  <script src="app.js?v=3"></script>
+</body>
+</html>
